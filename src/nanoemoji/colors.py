@@ -184,7 +184,7 @@ def color_name(rgb):
     return None
 
 
-class Color(collections.namedtuple("Color", "red green blue alpha")):
+class Color():
     @classmethod
     def fromstring(cls, s, alpha=1.0):
         # https://www.w3.org/TR/css-color-4/#hex-notation
