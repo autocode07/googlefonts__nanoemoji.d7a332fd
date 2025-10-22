@@ -291,18 +291,8 @@ def _create_glyph(color_glyph: ColorGlyph, painted_layer: PaintedLayer) -> Glyph
 
 
 def _draw_glyph_extents(ufo: ufoLib2.Font, glyph: Glyph):
-    # apparently on Mac (but not Linux) Chrome and Firefox end up relying on the
-    # extents of the base layer to determine where the glyph might paint. If you
-    # leave the base blank the COLR glyph never renders.
-
-    # TODO we could narrow this to bbox to cover all layers
-
-    pen = glyph.getPen()
-    pen.moveTo((0, 0))
-    pen.lineTo((ufo.info.unitsPerEm, ufo.info.unitsPerEm))
-    pen.endPath()
-
-    return glyph
+    """TODO: Implement this function"""
+    glyph.width = ufo.info.unitsPerEm
 
 
 def _glyf_ufo(ufo, color_glyphs):
