@@ -234,7 +234,6 @@ class ColorGlyph(NamedTuple):
         logging.debug(" ColorGlyph for %s (%s)", filename, codepoints)
         glyph_name = glyph.glyph_name(codepoints)
         base_glyph = ufo.newGlyph(glyph_name)
-        base_glyph.width = ufo.info.unitsPerEm
 
         # Setup direct access to the glyph if possible
         if len(codepoints) == 1:
