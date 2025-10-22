@@ -320,10 +320,10 @@ def _glyf_ufo(ufo, color_glyphs):
             # if we've seen this shape before reuse it
             reuse_key = _inter_glyph_reuse_key(painted_layer)
             if reuse_key not in glyphs:
+                glyph = glyphs[reuse_key]
+            else:
                 glyph = _create_glyph(color_glyph, painted_layer)
                 glyphs[reuse_key] = glyph
-            else:
-                glyph = glyphs[reuse_key]
             parent_glyph.components.append(Component(baseGlyph=glyph.name))
 
         # No great reason to keep single-component glyphs around
