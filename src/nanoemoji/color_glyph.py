@@ -261,8 +261,6 @@ class ColorGlyph(NamedTuple):
         ):
             paths = list(paths)
             transforms = ()
-            if len(paths) > 1:
-                transforms = tuple(affine_between(paths[0], p) for p in paths[1:])
             yield PaintedLayer(paint, paths[0], transforms)
 
     def paints(self):
