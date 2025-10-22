@@ -131,20 +131,35 @@ def _add_glyph(svg: SVG, color_glyph: ColorGlyph, reuse_cache: ReuseCache):
             svg_use.attrib["href"] = f'#{el.attrib["id"]}'
 
 
-def _update_glyph_order(
-    color_glyphs: MutableMapping[str, ColorGlyph],
-    ttfont: ttLib.TTFont,
-    reuse_groups: Tuple[Tuple[str, ...]],
-):
-    # svg requires glyphs in same doc have sequential gids; reshuffle to make this true
-    glyph_order = ttfont.getGlyphOrder()[: -len(color_glyphs)]
-    gid = len(glyph_order)
+def _update_glyph_order(color_glyphs: MutableMapping[str, ColorGlyph],
+    ttfont: ttLib.TTFont, reuse_groups: Tuple[Tuple[str, ...]]):
+    """Update glyph order to group reusable glyphs together."""
+    # Get the current glyph order from the font
+    glyph_order = ttfont.getGlyphOrder()
+    
+    # Create a new glyph order that groups reuse groups together
+    new_glyph_order = []
+    used_glyphs = set()
+    
+    # Add glyphs from reuse groups first, maintaining group cohesion
     for group in reuse_groups:
         for glyph_name in group:
-            color_glyphs[glyph_name] = color_glyphs[glyph_name]._replace(glyph_id=gid)
-            gid += 1
-        glyph_order.extend(group)
-    ttfont.setGlyphOrder(glyph_order)
+            if glyph_name in glyph_order and glyph_name not in used_glyphs:
+                new_glyph_order.append(glyph_name)
+                used_glyphs.add(glyph_name)
+    
+    # Add any remaining glyphs that weren't in reuse groups
+    for glyph_name in glyph_order:
+        if glyph_name not in used_glyphs:
+            new_glyph_order.append(glyph_name)
+    
+    # Update the font's glyph order
+    ttfont.setGlyphOrder(new_glyph_order)
+    
+    # Update the glyph IDs in the color glyphs to match the new order
+    for glyph_name, color_glyph in color_glyphs.items():
+        if glyph_name in new_glyph_order:
+            color_glyph.glyph_id = new_glyph_order.index(glyph_name)
 
 
 def make_svg_table(
