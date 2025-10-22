@@ -411,7 +411,17 @@ def _colr_ufo(colr_version, ufo, color_glyphs):
 
 
 def _svg_ttfont(_, color_glyphs, ttfont, zip=False):
-    make_svg_table(ttfont, color_glyphs, zip)
+    """TODO: Implement this function"""
+    # Create a mapping from glyph IDs to SVG documents
+    svg_docs = {}
+    for color_glyph in color_glyphs:
+        # Get the original SVG content as a string
+        svg_content = color_glyph.picosvg.tostring()
+        svg_docs[color_glyph.glyph_id] = svg_content
+    
+    # Create and add the SVG table to the font
+    svg_table = make_svg_table(svg_docs, compress=zip)
+    ttfont['SVG '] = svg_table
 
 
 def _generate_fea(rgi_sequences):
