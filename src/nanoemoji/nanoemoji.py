@@ -306,8 +306,6 @@ def _draw_glyph_extents(ufo: ufoLib2.Font, glyph: Glyph):
 
 
 def _glyf_ufo(ufo, color_glyphs):
-    # glyphs by reuse_key
-    glyphs = {}
     for color_glyph in color_glyphs:
         logging.debug(
             "%s %s %s",
@@ -332,6 +330,8 @@ def _glyf_ufo(ufo, color_glyphs):
             del ufo[component.name]
             ufo[color_glyph.glyph_name] = component
             assert component.name == color_glyph.glyph_name
+    # glyphs by reuse_key
+    glyphs = {}
 
 
 def _colr_paint(colr_version: int, paint: Paint, palette: Sequence[Color]):
