@@ -185,37 +185,6 @@ def color_name(rgb):
 
 
 class Color(collections.namedtuple("Color", "red green blue alpha")):
-    @classmethod
-    def fromstring(cls, s, alpha=1.0):
-        # https://www.w3.org/TR/css-color-4/#hex-notation
-        if s.startswith("#"):
-            ss = s[1:]
-            if len(ss) in (3, 4):
-                ss = "".join((s + s for s in ss))
-
-            if len(ss) in (6, 8):
-                red = int(ss[0:2], 16)
-                green = int(ss[2:4], 16)
-                blue = int(ss[4:6], 16)
-                if len(ss) == 8:
-                    alpha = int(ss[6:8], 16) / 255
-            else:
-                raise ValueError(f"expected 3, 4, 6, or 8 hex digits, found {s!r}")
-        elif s in _CSS_COLORS:
-            red, green, blue = _CSS_COLORS[s]
-        elif s.startswith("rgb(") and s.endswith(")"):
-            ss = s[4:-1]
-            # accept either commas or space, not both
-            values = [v for v in ss.split("," if "," in ss else " ") if v]
-            if len(values) != 3:
-                raise ValueError(f"expected 3 rgb() values, found {len(values)}: {s!r}")
-            # round floats and clamp to [0..255] range
-            red, green, blue = (
-                max(0, min(255, i)) for i in (round(float(v)) for v in values)
-            )
-        else:
-            raise ValueError(f"invalid or unsupported color string: {s!r}")
-        return cls(red, green, blue, alpha)
 
     def to_ufo_color(self):
         # UFO stores colors as RGBA tuples of decimal [0..1] floats. Here we round to 3
