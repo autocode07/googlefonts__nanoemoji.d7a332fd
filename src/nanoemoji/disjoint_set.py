@@ -7,9 +7,6 @@ T = TypeVar("T")
 
 
 class DisjointSet(Generic[T]):
-    def __init__(self):
-        self.parent = {}
-        self.rank = {}
 
     def make_set(self, e: T):
         if e in self.parent:
