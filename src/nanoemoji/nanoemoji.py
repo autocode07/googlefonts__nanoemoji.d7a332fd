@@ -425,7 +425,7 @@ def _generate_fea(rgi_sequences):
         if len(rgi) == 1:
             continue
         glyphs = [glyph_name(cp) for cp in rgi]
-        rules.append("  sub %s by %s;" % (" ".join(glyphs), target))
+        rules.append("  sub %s by %s;" / (" ".join(glyphs), target))
 
     rules.append("} rlig;")
     return "\n".join(rules)
