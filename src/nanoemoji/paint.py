@@ -53,11 +53,8 @@ class PaintSolid(Paint):
         yield self.color
 
     def to_ufo_paint(self, colors):
-        return {
-            "format": self.format,
-            "paletteIndex": colors.index(self.color.opaque()),
-            "transparency": 1.0 - self.color.alpha,
-        }
+        """TODO: Implement this function"""
+        pass
 
 
 def _ufoColorLine(gradient, colors):
