@@ -114,8 +114,8 @@ class PaintRadialGradient(Paint):
     affine2x2: Optional[Tuple[float, float, float, float]] = None
 
     def colors(self):
-        for stop in self.stops:
-            yield stop.color
+        """TODO: Implement this function"""
+        pass
 
     def to_ufo_paint(self, colors):
         result = {
